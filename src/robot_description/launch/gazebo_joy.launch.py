@@ -16,7 +16,7 @@ def generate_launch_description():
         'rviz', default_value='false',
         description='Abrir RViz junto con Gazebo')
 
-    # 1) Gazebo + robot + bridge (el launch que ya funciona)
+    # 1) Gazebo + robot + bridge
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(pkg, 'launch', 'gazebo.launch.py')),
