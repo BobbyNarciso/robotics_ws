@@ -1,0 +1,732 @@
+<?xml version="1.0"?>
+<!-- Generado con generar_pista.py: circuito con curvas redondas, rincones, 4 banderas y maquinas -->
+<sdf version="1.9">
+  <world name="pista_world">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="sol">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <model name="piso">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="linea_00">
+      <static>true</static>
+      <pose>0.6500 0.0000 0.0010 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.6400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_01">
+      <static>true</static>
+      <pose>1.9500 0.0000 0.0010 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.0400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_02">
+      <static>true</static>
+      <pose>2.4500 0.4000 0.0010 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.8400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_03">
+      <static>true</static>
+      <pose>2.4500 1.0000 0.0010 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.4400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_04">
+      <static>true</static>
+      <pose>2.4462 1.2434 0.0010 0 0 1.6581</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_05">
+      <static>true</static>
+      <pose>2.4311 1.3289 0.0010 0 0 1.8326</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_06">
+      <static>true</static>
+      <pose>2.4014 1.4105 0.0010 0 0 2.0071</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_07">
+      <static>true</static>
+      <pose>2.3580 1.4857 0.0010 0 0 2.1817</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_08">
+      <static>true</static>
+      <pose>2.3022 1.5522 0.0010 0 0 2.3562</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_09">
+      <static>true</static>
+      <pose>2.2357 1.6080 0.0010 0 0 2.5307</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_10">
+      <static>true</static>
+      <pose>2.1605 1.6514 0.0010 0 0 2.7053</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_11">
+      <static>true</static>
+      <pose>2.0789 1.6811 0.0010 0 0 2.8798</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_12">
+      <static>true</static>
+      <pose>1.9934 1.6962 0.0010 0 0 3.0543</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1272 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_13">
+      <static>true</static>
+      <pose>1.7500 1.7000 0.0010 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.4400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_14">
+      <static>true</static>
+      <pose>1.5500 1.9500 0.0010 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.5400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_15">
+      <static>true</static>
+      <pose>1.1500 2.2000 0.0010 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.8400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_16">
+      <static>true</static>
+      <pose>0.5000 2.2000 0.0010 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.5400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_17">
+      <static>true</static>
+      <pose>0.2153 2.1970 0.0010 0 0 3.2289</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_18">
+      <static>true</static>
+      <pose>0.1469 2.1849 0.0010 0 0 3.4034</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_19">
+      <static>true</static>
+      <pose>0.0816 2.1611 0.0010 0 0 3.5779</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_20">
+      <static>true</static>
+      <pose>0.0214 2.1264 0.0010 0 0 3.7525</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_21">
+      <static>true</static>
+      <pose>-0.0318 2.0818 0.0010 0 0 3.9270</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_22">
+      <static>true</static>
+      <pose>-0.0764 2.0286 0.0010 0 0 4.1015</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_23">
+      <static>true</static>
+      <pose>-0.1111 1.9684 0.0010 0 0 4.2761</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_24">
+      <static>true</static>
+      <pose>-0.1349 1.9031 0.0010 0 0 4.4506</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_25">
+      <static>true</static>
+      <pose>-0.1470 1.8347 0.0010 0 0 4.6251</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1097 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_26">
+      <static>true</static>
+      <pose>-0.1500 1.3500 0.0010 0 0 4.7124</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.9400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_27">
+      <static>true</static>
+      <pose>-0.1500 0.3000 0.0010 0 0 4.7124</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.2400 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="poste_1">
+      <static>true</static>
+      <pose>1.4500 0.1800 0 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="poste">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+        <collision name="poste_col">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+        </collision>
+        <visual name="placa_roja">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.004 0.14 0.14</size></box></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+        <visual name="aruco">
+          <pose>-0.0025 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.001 0.1 0.1</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0 0 0 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://robot_description/worlds/aruco/aruco_1.png</albedo_map>
+                <roughness>1.0</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maquina_1_motor_hyk">
+      <static>true</static>
+      <pose>1.4500 -0.4000 0 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.2 -0.0585 0.0 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/motor_hyk.stl</uri><scale>0.0012308 0.0012308 0.0012308</scale></mesh></geometry>
+          <material><ambient>0.25 0.5 0.32 1</ambient><diffuse>0.25 0.5 0.32 1</diffuse></material>
+        </visual>
+        <collision name="caja_col">
+          <pose>0 0 0.1 0 0 0</pose>
+          <geometry><box><size>0.4 0.12 0.2</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="tornillo_1_1">
+      <static>true</static>
+      <pose>1.7300 -0.4000 0 0 0 0.6000</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="tornillo_1_2">
+      <static>true</static>
+      <pose>1.1800 -0.4700 0 0 0 2.1000</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="poste_2">
+      <static>true</static>
+      <pose>2.2700 0.8000 0 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="poste">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+        <collision name="poste_col">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+        </collision>
+        <visual name="placa_roja">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.004 0.14 0.14</size></box></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+        <visual name="aruco">
+          <pose>-0.0025 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.001 0.1 0.1</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0 0 0 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://robot_description/worlds/aruco/aruco_2.png</albedo_map>
+                <roughness>1.0</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maquina_2_cnc">
+      <static>true</static>
+      <pose>2.8500 0.8000 0 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>0.129 -0.1797 0.0812 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/cnc.stl</uri><scale>0.000649 0.000649 0.000649</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+        <collision name="caja_col">
+          <pose>0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.33 0.32 0.4</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="tornillo_2_1">
+      <static>true</static>
+      <pose>2.8500 1.0800 0 0 0 2.1708</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="tornillo_2_2">
+      <static>true</static>
+      <pose>2.9200 0.5300 0 0 0 3.6708</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="poste_3">
+      <static>true</static>
+      <pose>0.7500 2.0200 0 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="poste">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+        <collision name="poste_col">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+        </collision>
+        <visual name="placa_roja">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.004 0.14 0.14</size></box></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+        <visual name="aruco">
+          <pose>-0.0025 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.001 0.1 0.1</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0 0 0 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://robot_description/worlds/aruco/aruco_3.png</albedo_map>
+                <roughness>1.0</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maquina_3_tanque">
+      <static>true</static>
+      <pose>0.7500 2.6000 0 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="cuerpo">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><cylinder><radius>0.12</radius><length>0.3</length></cylinder></geometry>
+          <material><ambient>0.25 0.5 0.32 1</ambient><diffuse>0.25 0.5 0.32 1</diffuse></material>
+        </visual>
+        <collision name="cuerpo_col">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><cylinder><radius>0.12</radius><length>0.3</length></cylinder></geometry>
+        </collision>
+        <visual name="tapa">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><sphere><radius>0.12</radius></sphere></geometry>
+          <material><ambient>0.25 0.5 0.32 1</ambient><diffuse>0.25 0.5 0.32 1</diffuse></material>
+        </visual>
+        <collision name="tapa_col">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><sphere><radius>0.12</radius></sphere></geometry>
+        </collision>
+        <visual name="tubo">
+          <pose>0 0.16 0.1 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>0.22</length></cylinder></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+        <collision name="tubo_col">
+          <pose>0 0.16 0.1 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>0.22</length></cylinder></geometry>
+        </collision>
+        <visual name="valvula">
+          <pose>0 0.24 0.1 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.035</radius><length>0.015</length></cylinder></geometry>
+          <material><ambient>0.9 0.78 0.1 1</ambient><diffuse>0.9 0.78 0.1 1</diffuse></material>
+        </visual>
+        <collision name="valvula_col">
+          <pose>0 0.24 0.1 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.035</radius><length>0.015</length></cylinder></geometry>
+        </collision>
+        <visual name="manometro">
+          <pose>0 0.12 0.22 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.03</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.92 0.92 0.92 1</ambient><diffuse>0.92 0.92 0.92 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="tornillo_3_1">
+      <static>true</static>
+      <pose>0.4700 2.6000 0 0 0 3.7416</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="tornillo_3_2">
+      <static>true</static>
+      <pose>1.0200 2.6700 0 0 0 5.2416</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="poste_4">
+      <static>true</static>
+      <pose>0.0300 0.9000 0 0 0 4.7124</pose>
+      <link name="link">
+        <visual name="poste">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+        <collision name="poste_col">
+          <pose>0.005 0 0.1100 0 0 0</pose>
+          <geometry><cylinder><radius>0.008</radius><length>0.2200</length></cylinder></geometry>
+        </collision>
+        <visual name="placa_roja">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.004 0.14 0.14</size></box></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+        <visual name="aruco">
+          <pose>-0.0025 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.001 0.1 0.1</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0 0 0 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://robot_description/worlds/aruco/aruco_4.png</albedo_map>
+                <roughness>1.0</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maquina_4_codo">
+      <static>true</static>
+      <pose>-0.5500 0.9000 0 0 0 4.7124</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.15 -0.1376 0.0 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/pieza87.stl</uri><scale>0.00139 0.00139 0.00139</scale></mesh></geometry>
+          <material><ambient>0.92 0.92 0.92 1</ambient><diffuse>0.92 0.92 0.92 1</diffuse></material>
+        </visual>
+        <collision name="caja_col">
+          <pose>0 0 0.12 0 0 0</pose>
+          <geometry><box><size>0.3 0.28 0.24</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="tornillo_4_1">
+      <static>true</static>
+      <pose>-0.5500 0.6200 0 0 0 5.3124</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="tornillo_4_2">
+      <static>true</static>
+      <pose>-0.6200 1.1700 0 0 0 6.8124</pose>
+      <link name="link">
+        <visual name="malla">
+          <pose>-0.0070 -0.0240 -0.0000 0 0 0</pose>
+          <geometry><mesh><uri>model://robot_description/worlds/Utileria/tornillo.stl</uri><scale>0.002 0.002 0.002</scale></mesh></geometry>
+          <material><ambient>0.55 0.56 0.58 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,273 @@
+<?xml version="1.0"?>
+<!-- Mundo Colmibot: circuito con linea azul, 5 banderas rojas y un bloque al final
+     (para probar camara e infrarrojos). El robot nace en el origen mirando a +Y. -->
+<sdf version="1.9">
+  <world name="colmibot_world">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Sistemas necesarios: fisica, comandos, escena, sensores e IMU -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="sol">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <model name="piso">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Linea azul -->
+    <model name="linea_00">
+      <static>true</static>
+      <pose>-0.0000 0.6500 0.0010 0 0 1.5708</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>1.6100 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_01">
+      <static>true</static>
+      <pose>-0.0019 1.4936 0.0010 0 0 1.6581</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_02">
+      <static>true</static>
+      <pose>-0.0170 1.5794 0.0010 0 0 1.8326</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_03">
+      <static>true</static>
+      <pose>-0.0468 1.6613 0.0010 0 0 2.0071</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_04">
+      <static>true</static>
+      <pose>-0.0904 1.7368 0.0010 0 0 2.1817</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_05">
+      <static>true</static>
+      <pose>-0.1464 1.8036 0.0010 0 0 2.3562</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_06">
+      <static>true</static>
+      <pose>-0.2132 1.8596 0.0010 0 0 2.5307</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_07">
+      <static>true</static>
+      <pose>-0.2887 1.9032 0.0010 0 0 2.7053</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_08">
+      <static>true</static>
+      <pose>-0.3706 1.9330 0.0010 0 0 2.8798</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_09">
+      <static>true</static>
+      <pose>-0.4564 1.9481 0.0010 0 0 3.0543</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_10">
+      <static>true</static>
+      <pose>-1.0000 1.9500 0.0010 0 0 3.1416</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>1.0100 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_11">
+      <static>true</static>
+      <pose>-1.5436 1.9519 0.0010 0 0 3.0543</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_12">
+      <static>true</static>
+      <pose>-1.6294 1.9670 0.0010 0 0 2.8798</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_13">
+      <static>true</static>
+      <pose>-1.7113 1.9968 0.0010 0 0 2.7053</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_14">
+      <static>true</static>
+      <pose>-1.7868 2.0404 0.0010 0 0 2.5307</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_15">
+      <static>true</static>
+      <pose>-1.8536 2.0964 0.0010 0 0 2.3562</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_16">
+      <static>true</static>
+      <pose>-1.9096 2.1632 0.0010 0 0 2.1817</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_17">
+      <static>true</static>
+      <pose>-1.9532 2.2387 0.0010 0 0 2.0071</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_18">
+      <static>true</static>
+      <pose>-1.9830 2.3206 0.0010 0 0 1.8326</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_19">
+      <static>true</static>
+      <pose>-1.9981 2.4064 0.0010 0 0 1.6581</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="linea_20">
+      <static>true</static>
+      <pose>-2.0000 3.0500 0.0010 0 0 1.5708</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>1.2100 0.0400 0.002</size></box></geometry>
+        <material><ambient>0.0 0.3 0.8 1</ambient><diffuse>0.0 0.3 0.8 1</diffuse></material>
+      </visual></link>
+    </model>
+
+    <!-- 5 banderas rojas, sobre el centro de la linea -->
+    <model name="bandera_1">
+      <static>true</static>
+      <pose>-0.0000 1.0000 0.0030 0 0 1.5708</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.1000 0.1000 0.002</size></box></geometry>
+        <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="bandera_2">
+      <static>true</static>
+      <pose>-0.8000 1.9500 0.0030 0 0 1.5708</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.1000 0.1000 0.002</size></box></geometry>
+        <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="bandera_3">
+      <static>true</static>
+      <pose>-1.3500 1.9500 0.0030 0 0 1.5708</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.1000 0.1000 0.002</size></box></geometry>
+        <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="bandera_4">
+      <static>true</static>
+      <pose>-2.0000 2.9000 0.0030 0 0 1.5708</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.1000 0.1000 0.002</size></box></geometry>
+        <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+      </visual></link>
+    </model>
+    <model name="bandera_5">
+      <static>true</static>
+      <pose>-2.0000 3.4000 0.0030 0 0 1.5708</pose>
+      <link name="link"><visual name="visual">
+        <geometry><box><size>0.1000 0.1000 0.002</size></box></geometry>
+        <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+      </visual></link>
+    </model>
+
+    <!-- Bloque al final de la linea, para los infrarrojos y la camara -->
+    <model name="bloque_final">
+      <static>true</static>
+      <pose>-2.0000 3.9500 0.1000 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.4 0.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.4 0.2</size></box></geometry>
+          <material><ambient>0.9 0.5 0.1 1</ambient><diffuse>0.9 0.5 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

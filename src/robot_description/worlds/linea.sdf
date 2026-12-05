@@ -1,0 +1,331 @@
+<?xml version="1.0"?>
+<!-- Mundo de prueba para el seguidor de línea
+ piso claro, cinta azul y dos banderas rojas -->
+<sdf version="1.9">
+  <world name="linea_world">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Sistemas necesarios: física, comandos, escena y sensores -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sol">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <model name="piso">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="linea_00">
+      <static>true</static>
+      <pose>0.6500 0.0000 0.0010 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.6100 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_01">
+      <static>true</static>
+      <pose>1.4934 0.0038 0.0010 0 0 0.0873</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_02">
+      <static>true</static>
+      <pose>1.5789 0.0189 0.0010 0 0 0.2618</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_03">
+      <static>true</static>
+      <pose>1.6605 0.0486 0.0010 0 0 0.4363</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_04">
+      <static>true</static>
+      <pose>1.7357 0.0920 0.0010 0 0 0.6109</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_05">
+      <static>true</static>
+      <pose>1.8022 0.1478 0.0010 0 0 0.7854</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_06">
+      <static>true</static>
+      <pose>1.8580 0.2143 0.0010 0 0 0.9599</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_07">
+      <static>true</static>
+      <pose>1.9014 0.2895 0.0010 0 0 1.1345</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_08">
+      <static>true</static>
+      <pose>1.9311 0.3711 0.0010 0 0 1.3090</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_09">
+      <static>true</static>
+      <pose>1.9462 0.4566 0.0010 0 0 1.4835</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_10">
+      <static>true</static>
+      <pose>1.9500 1.0000 0.0010 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.0100 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_11">
+      <static>true</static>
+      <pose>1.9538 1.5434 0.0010 0 0 1.4835</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_12">
+      <static>true</static>
+      <pose>1.9689 1.6289 0.0010 0 0 1.3090</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_13">
+      <static>true</static>
+      <pose>1.9986 1.7105 0.0010 0 0 1.1345</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_14">
+      <static>true</static>
+      <pose>2.0420 1.7857 0.0010 0 0 0.9599</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_15">
+      <static>true</static>
+      <pose>2.0978 1.8522 0.0010 0 0 0.7854</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_16">
+      <static>true</static>
+      <pose>2.1643 1.9080 0.0010 0 0 0.6109</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_17">
+      <static>true</static>
+      <pose>2.2395 1.9514 0.0010 0 0 0.4363</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_18">
+      <static>true</static>
+      <pose>2.3211 1.9811 0.0010 0 0 0.2618</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_19">
+      <static>true</static>
+      <pose>2.4066 1.9962 0.0010 0 0 0.0873</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.0972 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="linea_20">
+      <static>true</static>
+      <pose>3.0500 2.0000 0.0010 0 0 -0.0000</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.2100 0.0400 0.002</size></box></geometry>
+          <material>
+            <ambient>0.0 0.3 0.8 1</ambient>
+            <diffuse>0.0 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bandera">
+      <static>true</static>
+      <pose>3.5000 2.0000 0.0030 0 0 -0.0000</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.1000 0.1000 0.002</size></box></geometry>
+          <material>
+            <ambient>0.85 0.05 0.05 1</ambient>
+            <diffuse>0.85 0.05 0.05 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,6 @@
+gazebo sin rviz:
+ros2 launch robot_description gazebo.launch.py rviz:=false
+
+camara y nodo de linearos2 run ros2_opencv subscriber_node_line_detector --ros-args -r topic_camera_image:=/camera/image_raw -p use_sim_time:=true
+
+

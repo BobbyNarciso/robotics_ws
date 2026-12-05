@@ -28,10 +28,11 @@ def generate_launch_description():
         parameters=[{'device_id': 0, 'deadzone': 0.1,
                      'autorepeat_rate': 20.0}])
 
-    # 3) Convierte /joy en geometry_msgs/Twist en /cmd_vel
+    # 3) Convierte /joy en geometry_msgs/Twist en /cmd_vel_joy
     teleop = Node(
         package='teleop_twist_joy', executable='teleop_node',
         name='teleop_twist_joy_node',
-        parameters=[teleop_config])
+        parameters=[teleop_config],
+        remappings=[('cmd_vel', '/cmd_vel_joy')])
 
     return LaunchDescription([rviz_arg, gazebo, joy_node, teleop])

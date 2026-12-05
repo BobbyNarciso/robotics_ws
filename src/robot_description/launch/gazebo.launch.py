@@ -22,6 +22,11 @@ def generate_launch_description():
     urdf_file = os.path.join(pkg, 'urdf', 'CLM-EnsambleColmibot.urdf')
     rviz_config = os.path.join(pkg, 'rviz', 'gazebo.rviz')
 
+    #Mundos
+    #world_file1 = os.path.join(pkg, 'worlds', 'linea.sdf')
+    world_file2 = os.path.join(pkg, 'worlds', 'pista.sdf')
+
+    
     with open(urdf_file, 'r') as f:
         robot_description = f.read()
 
@@ -36,11 +41,13 @@ def generate_launch_description():
 
         SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),
 
-        # Mundo vacio de Gazebo (-r: iniciar la simulacion de una vez)
+        # Mundo de Gazebo (-r: iniciar la simulacion de una vez)
+        #Si se quiere iniciar en un mundo vacio poner 
+        #launch_arguments={'gz_args': '-r empty.sdf'}.items()),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(ros_gz_sim, 'launch', 'gz_sim.launch.py')),
-            launch_arguments={'gz_args': '-r empty.sdf'}.items()),
+            launch_arguments={'gz_args': '-r ' + world_file2}.items()),
 
         Node(
             package='robot_state_publisher',
@@ -58,6 +65,7 @@ def generate_launch_description():
             output='screen'),
 
         # Puente Gazebo <-> ROS 2
+                # Puente Gazebo <-> ROS 2
         Node(
             package='ros_gz_bridge',
             executable='parameter_bridge',
@@ -65,8 +73,10 @@ def generate_launch_description():
                 '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
                 '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
                 '/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry',
-                '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
                 '/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
+                '/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image',
+                '/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
+                '/ground_truth@nav_msgs/msg/Odometry[gz.msgs.Odometry', #Con plugin de Gazebo para ground_truth y poner el nombre con guiones
             ],
             parameters=[{'use_sim_time': True}],
             output='screen'),

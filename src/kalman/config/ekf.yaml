@@ -1,0 +1,37 @@
+ekf_filter_node:
+  ros__parameters:
+    # Frecuencia del filtro en Hz
+    frequency: 30.0
+
+    # Segundos sin datos antes de considerar que un sensor se desconectó
+    sensor_timeout: 0.1
+
+    # Robot de piso: ignora z, roll y pitch
+    two_d_mode: true
+
+    # El filtro publica la transformada odom -> base_link en /tf
+    publish_tf: true
+
+    # Frames
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom           # filtro local: odometria continua
+
+    # Sensor 1: odometria de las ruedas (con covarianzas)
+    odom0: /odom_cov
+    odom0_config: [false, false, false,   # x, y, z
+                   false, false, false,   # roll, pitch, yaw
+                   true,  true,  false,   # vx, vy, vz
+                   false, false, true,    # vroll, vpitch, vyaw
+                   false, false, false]   # ax, ay, az
+    odom0_differential: false
+
+    # Sensor 2: IMU (BMI270, sin magnetometro: solo velocidad de giro)
+    imu0: /imu
+    imu0_config: [false, false, false,    # x, y, z
+                  false, false, false,    # roll, pitch, yaw
+                  false, false, false,    # vx, vy, vz
+                  false, false, true,     # vroll, vpitch, vyaw
+                  false, false, false]    # ax, ay, az
+    imu0_differential: false

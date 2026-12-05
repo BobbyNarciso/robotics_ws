@@ -3,7 +3,7 @@ project(robot_description)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY urdf meshes launch config rviz
+install(DIRECTORY urdf meshes launch config rviz worlds
   DESTINATION share/${PROJECT_NAME}
 )
 

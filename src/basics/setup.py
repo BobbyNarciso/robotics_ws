@@ -39,6 +39,9 @@ setup(
             'serial_pot = basics.serial_pot:main',
             'joystick_publisher = basics.joystick_publisher:main',
             'turtle_controller = basics.turtle_controller:main','joy_turtle_controller = basics.joy_turtle_controller:main',
+            'sensor_bridge = basics.sensor_bridge:main',
+            'turtle_glove_controller = basics.turtle_glove_controller:main',
+            'glove_teleop = basics.glove_teleop:main',
         ],
     },
 )

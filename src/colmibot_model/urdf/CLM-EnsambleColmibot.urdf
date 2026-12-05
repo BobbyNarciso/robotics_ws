@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- URDF creado por SolidWorks URDF Exporter y adaptado a ROS 2 / Gazebo Harmonic -->
+<robot name="CLM-EnsambleColmibotBrazo">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.00069716 0.029702 0.011243" rpy="0 0 0" />
+      <mass value="2.0789" />
+      <inertia ixx="0.0013055" ixy="2.993E-06" ixz="-2.593E-06" iyy="0.0026748" iyz="-1.5183E-06" izz="0.0016172" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.69412 0.098039 0.098039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.04" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1" length="0.08" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="LeftLink">
+    <inertial>
+      <origin xyz="-0.0078228 0 0" rpy="-3.1416 0 1.5708" />
+      <mass value="0.019358" />
+      <inertia ixx="4.6755E-06" ixy="1.0095E-15" ixz="-3.9645E-18" iyy="9.1143E-06" iyz="1.0881E-10" izz="4.6754E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="-3.1416 0 1.5708" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/LeftLink.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.29804 0.29804 0.29804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.006 0 0" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius="0.03" length="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="LeftW" type="continuous">
+    <origin xyz="-0.081048 0 0.0165" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="LeftLink" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="RightWheel">
+    <inertial>
+      <origin xyz="0.0078228 0 0" rpy="3.1416 0 -1.5708" />
+      <mass value="0.019358" />
+      <inertia ixx="4.6755E-06" ixy="1.0097E-15" ixz="-4.6806E-18" iyy="9.1143E-06" iyz="1.0881E-10" izz="4.6754E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="3.1416 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/RightWheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.29804 0.29804 0.29804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.006 0 0" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius="0.03" length="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RightW" type="continuous">
+    <origin xyz="0.081048 0 0.0165" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="RightWheel" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="Brazo">
+    <inertial>
+      <origin xyz="0.005046 0.099692 0.015406" rpy="0 0 0" />
+      <mass value="0.10203" />
+      <inertia ixx="0.00021308" ixy="-6.0462E-08" ixz="2.4308E-10" iyy="4.644E-05" iyz="-1.8015E-06" izz="0.00019883" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/Brazo.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.95686 0.89804 0.6549 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Brazo_joint" type="revolute">
+    <origin xyz="0 -0.053094 0.1598" rpy="-3.1416 0 -3.1416" />
+    <parent link="base_link" />
+    <child link="Brazo" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0" upper="0.5" effort="2.0" velocity="2.0" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="CamSensor">
+    <inertial>
+      <origin xyz="0.049988 0.0070539 0.018807" rpy="0 0 0" />
+      <mass value="0.18075" />
+      <inertia ixx="2.9427E-05" ixy="7.6271E-10" ixz="4.264E-09" iyy="0.00011277" iyz="1.3032E-06" izz="0.00010051" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/CamSensor.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="CamSensor_joint" type="fixed">
+    <origin xyz="0.055001 0.21888 0.0025553" rpy="-1.6772 0 3.1416" />
+    <parent link="Brazo" />
+    <child link="CamSensor" />
+  </joint>
+  <link name="Distsensmedio">
+    <inertial>
+      <origin xyz="-3.7029E-09 -0.00086465 0.00060053" rpy="0 0 0" />
+      <mass value="0.0014562" />
+      <inertia ixx="1.738E-08" ixy="2.1392E-14" ixz="-8.967E-15" iyy="4.6833E-08" iyz="2.8899E-09" izz="5.6127E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/Distsensmedio.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Distsensmedio_joint" type="fixed">
+    <origin xyz="-0.00155 0.096 0.0755" rpy="1.5708 1.5708 0" />
+    <parent link="base_link" />
+    <child link="Distsensmedio" />
+  </joint>
+  <link name="Distsensder">
+    <inertial>
+      <origin xyz="-3.6952E-09 -0.00086465 0.00060053" rpy="0 0 0" />
+      <mass value="0.0014562" />
+      <inertia ixx="1.738E-08" ixy="2.1344E-14" ixz="-8.964E-15" iyy="4.6833E-08" iyz="2.8899E-09" izz="5.6127E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/Distsensder.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Distsensder_joint" type="fixed">
+    <origin xyz="0.04655 0.083398 0.0755" rpy="2.0944 1.5708 0" />
+    <parent link="base_link" />
+    <child link="Distsensder" />
+  </joint>
+  <link name="Distsensizq">
+    <inertial>
+      <origin xyz="-3.7007E-09 -0.00086465 0.00060053" rpy="0 0 0" />
+      <mass value="0.0014562" />
+      <inertia ixx="1.738E-08" ixy="2.1371E-14" ixz="-8.9668E-15" iyy="4.6833E-08" iyz="2.8899E-09" izz="5.6127E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/Distsensizq.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Distsensizq_joint" type="fixed">
+    <origin xyz="-0.049216 0.082437 0.0755" rpy="1.0472 1.5708 0" />
+    <parent link="base_link" />
+    <child link="Distsensizq" />
+  </joint>
+  <link name="IMU">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://colmibot_model/meshes/IMU.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="IMU_joint" type="fixed">
+    <origin xyz="0.0060108 0.047973 0.056911" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="IMU" />
+  </joint>
+
+  <!-- Ruedas locas sin friccion -->
+  <link name="caster_front">
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="caster_front_joint" type="fixed">
+    <origin xyz="0 0.08 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="caster_front" />
+  </joint>
+  <link name="caster_rear">
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="caster_rear_joint" type="fixed">
+    <origin xyz="0 -0.08 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="caster_rear" />
+  </joint>
+
+  <!-- ===== Gazebo: friccion ===== -->
+  <gazebo reference="LeftLink">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+  </gazebo>
+  <gazebo reference="RightWheel">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+  </gazebo>
+  <gazebo reference="base_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo reference="caster_front">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo reference="caster_rear">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- ===== Gazebo: sensores ===== -->
+  <!-- IMU -->
+  <gazebo reference="IMU">
+    <sensor name="imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <visualize>false</visualize>
+      <topic>imu</topic>
+      <gz_frame_id>IMU</gz_frame_id>
+    </sensor>
+  </gazebo>
+
+  <!-- Camara en la punta del brazo -->
+  <gazebo reference="CamSensor">
+    <sensor name="camara" type="camera">
+      <pose>0.05 0.013 0 0 1.4644 1.5708</pose>
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>true</visualize>
+      <topic>camera/image_raw</topic>
+      <gz_frame_id>CamSensor</gz_frame_id>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>10</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <!-- Sensores infrarrojos: haz angosto de corto alcance -->
+  <gazebo reference="Distsensmedio">
+    <sensor name="ir_medio" type="gpu_lidar">
+      <pose>0 0 -0.003 1.5708 1.5708 -1.5708</pose>
+      <always_on>true</always_on>
+      <update_rate>20</update_rate>
+      <visualize>false</visualize>
+      <topic>ir_medio/scan</topic>
+      <gz_frame_id>Distsensmedio</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>3</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.1</min_angle>
+            <max_angle>0.1</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.04</min>
+          <max>0.8</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <gazebo reference="Distsensder">
+    <sensor name="ir_der" type="gpu_lidar">
+      <pose>0 0 -0.003 -1.3397 1.5708 1.8019</pose>
+      <always_on>true</always_on>
+      <update_rate>20</update_rate>
+      <visualize>false</visualize>
+      <topic>ir_der/scan</topic>
+      <gz_frame_id>Distsensder</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>3</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.1</min_angle>
+            <max_angle>0.1</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.04</min>
+          <max>0.8</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <gazebo reference="Distsensizq">
+    <sensor name="ir_izq" type="gpu_lidar">
+      <pose>0 0 -0.003 1.6914 1.5708 -1.4502</pose>
+      <always_on>true</always_on>
+      <update_rate>20</update_rate>
+      <visualize>false</visualize>
+      <topic>ir_izq/scan</topic>
+      <gz_frame_id>Distsensizq</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>3</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.1</min_angle>
+            <max_angle>0.1</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.04</min>
+          <max>0.8</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <!-- ===== Gazebo: plugins ===== -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>LeftW</left_joint>
+      <right_joint>RightW</right_joint>
+      <wheel_separation>0.174</wheel_separation>
+      <wheel_radius>0.03</wheel_radius>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <max_angular_acceleration>3.0</max_angular_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>LeftW</joint_name>
+      <joint_name>RightW</joint_name>
+      <joint_name>Brazo_joint</joint_name>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>Brazo_joint</joint_name>
+      <topic>/brazo/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>1.0</d_gain>
+      <cmd_max>2.0</cmd_max>
+      <cmd_min>-2.0</cmd_min>
+    </plugin>
+  </gazebo>
+</robot>
