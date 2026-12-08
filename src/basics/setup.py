@@ -42,6 +42,7 @@ setup(
             'sensor_bridge = basics.sensor_bridge:main',
             'turtle_glove_controller = basics.turtle_glove_controller:main',
             'glove_teleop = basics.glove_teleop:main',
+            'espnow_bridge = basics.espnow_bridge:main',
         ],
     },
 )
