@@ -64,12 +64,11 @@ class RobotBridge(Node):
         self.t_cmd = self.get_clock().now()
 
     def a_pwm(self, vel):
-        pwm = vel / self.v_max_rueda * 255.0
-        if abs(pwm) < 1.0:
+        if abs(vel) < 0.005:
             return 0
-        if abs(pwm) < self.pwm_min:
-            pwm = self.pwm_min if pwm > 0 else -self.pwm_min
-        return int(max(-255, min(255, pwm)))
+        pwm = self.pwm_min + abs(vel) / self.v_max_rueda * (255 - self.pwm_min)
+        pwm = min(255, pwm)
+        return int(pwm) if vel > 0 else -int(pwm)
 
     def mandar_motores(self):
         ahora = self.get_clock().now()

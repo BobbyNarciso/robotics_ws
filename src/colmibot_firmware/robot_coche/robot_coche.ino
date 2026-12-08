@@ -18,8 +18,8 @@ const int PWM_RES = 8;
 
 //se ajustan con la prueba de ruedas en el aire
 const bool IZQ_ES_M1 = true;
-const int SIGNO_IZQ = 1;
-const int SIGNO_DER = 1;
+const int SIGNO_IZQ = -1;
+const int SIGNO_DER = -1;
 
 //si no llega M en este tiempo se paran
 const unsigned long TIMEOUT_MOTORES_MS = 300;
