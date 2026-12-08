@@ -43,6 +43,7 @@ setup(
             'turtle_glove_controller = basics.turtle_glove_controller:main',
             'glove_teleop = basics.glove_teleop:main',
             'espnow_bridge = basics.espnow_bridge:main',
+            'robot_bridge = basics.robot_bridge:main',
         ],
     },
 )
