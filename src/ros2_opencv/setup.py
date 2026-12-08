@@ -32,6 +32,7 @@ setup(
         'subscriber_node_line_detector=ros2_opencv.line_detector:main',
         'supervisor = ros2_opencv.supervisor:main',
         'selector_cmd_vel = ros2_opencv.selector_cmd_vel:main',
+        'supervisor_gui = ros2_opencv.supervisor_gui:main',
         ],
     },
 )

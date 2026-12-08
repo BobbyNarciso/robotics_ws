@@ -36,13 +36,20 @@ def generate_launch_description():
 
         Node(
             package='ros2_opencv',
-            executable='supervisor',
-            name='supervisor',
-            prefix='xterm -e', #Abre otra terminal para el supervisor
-            output='screen'
-        )
+            executable='supervisor_gui',
+            name='supervisor_gui',
+            remappings=[('topic_camera_image', camera_topic)],
+            parameters=[{'use_sim_time': use_sim_time}],
+        ),
 
-
+       #Nodo de supervicion para pruebas antes del GUI
+        # Node(
+        #     package='ros2_opencv',
+        #     executable='supervisor',
+        #     name='supervisor',
+        #     prefix='xterm -e', #Abre otra terminal para el supervisor
+        #     output='screen'
+        # )
 
         #Node(
         #    package='ros2_opencv',

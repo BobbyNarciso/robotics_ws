@@ -1,8 +1,11 @@
-
-//Dos sensores de flexion + IMU + DRV2605 en guante haptico
+//Dos sensores de flexion + IMU + DRV2605 en guante haptico, manda todo por esp-now al coche
 
 #include <Wire.h>
 #include <Adafruit_DRV2605.h>
+#include <WiFi.h>
+#include <esp_now.h>
+#include <esp_wifi.h>
+#include <esp_arduino_version.h>
 
 const int PIN_FLEX1 = 0;
 const int PIN_FLEX2 = 1;
@@ -16,7 +19,22 @@ const float ACC_LSB = 16384.0;
 const float GYR_LSB = 131.0;
 const int N_CALIB = 500;
 
-// ---------------- Estado ----------------
+//esp-now
+uint8_t mac_coche[] = {0xF4, 0x65, 0x0B, 0x47, 0xC8, 0x04};
+const uint8_t CANAL = 1;
+
+//tiene que ser igual al del coche
+typedef struct __attribute__((packed)) {
+  uint32_t seq;
+  int16_t flex1;
+  int16_t flex2;
+  float roll;
+  float pitch;
+} PaqueteGuante;
+
+uint32_t seq = 0;
+volatile int efectoPendiente = -1;
+
 Adafruit_DRV2605 drv;
 bool  drvOk = false;
 
@@ -26,7 +44,7 @@ unsigned long tPrev = 0;
 
 String rxBuf = "";
 
-// ---------------- MPU6050 ----------------
+//mpu
 void mpuWrite(uint8_t reg, uint8_t val) {
   Wire.beginTransmission(MPU_ADDR);
   Wire.write(reg);
@@ -37,17 +55,16 @@ void mpuWrite(uint8_t reg, uint8_t val) {
 bool mpuInit() {
   Wire.beginTransmission(MPU_ADDR);
   if (Wire.endTransmission() != 0) return false;
-  mpuWrite(0x6B, 0x00);   // PWR_MGMT_1: despertar
-  mpuWrite(0x1A, 0x03);   // CONFIG: filtro pasa-bajas digital ~44 Hz
-  mpuWrite(0x1B, 0x00);   // GYRO_CONFIG: +-250 deg/s
-  mpuWrite(0x1C, 0x00);   // ACCEL_CONFIG: +-2 g
+  mpuWrite(0x6B, 0x00);   //despertarla
+  mpuWrite(0x1A, 0x03);   //filtro ~44hz
+  mpuWrite(0x1B, 0x00);   //giro +-250
+  mpuWrite(0x1C, 0x00);   //acel +-2g
   return true;
 }
 
-// Lee acelerometro (g) y giroscopio (deg/s)
 void mpuRead(float &ax, float &ay, float &az, float &gx, float &gy, float &gz) {
   Wire.beginTransmission(MPU_ADDR);
-  Wire.write(0x3B);                       // ACCEL_XOUT_H
+  Wire.write(0x3B);
   Wire.endTransmission(false);
   Wire.requestFrom(MPU_ADDR, (uint8_t)14);
 
@@ -58,12 +75,12 @@ void mpuRead(float &ax, float &ay, float &az, float &gx, float &gy, float &gz) {
   ax = raw[0] / ACC_LSB;
   ay = raw[1] / ACC_LSB;
   az = raw[2] / ACC_LSB;
-  // raw[3] es temperatura
+  //raw[3] es la temp
   gx = raw[4] / GYR_LSB;
   gy = raw[5] / GYR_LSB;
   gz = raw[6] / GYR_LSB;
 
-  // Montaje de canto: el eje Y del sensor apunta hacia arriba
+  //la mpu va de canto, acomodo los ejes
   float tA = ay;
   ay = -az;
   az = tA;
@@ -92,14 +109,14 @@ void inicializarAngulos() {
   pitch = atan2(-ax, sqrt(ay * ay + az * az)) * RAD_TO_DEG;
 }
 
-// ---------------- Flex ----------------
+//flex
 int leerFlex(int pin) {
   long suma = 0;
   for (int i = 0; i < 8; i++) suma += analogRead(pin);
   return suma / 8;
 }
 
-// ---------------- DRV2605 ----------------
+//haptico
 void hapticEfecto(int efecto) {
   if (!drvOk) return;
   if (efecto <= 0) {
@@ -108,11 +125,11 @@ void hapticEfecto(int efecto) {
   }
   if (efecto > 123) efecto = 123;
   drv.setWaveform(0, efecto);
-  drv.setWaveform(1, 0);        // fin de secuencia
+  drv.setWaveform(1, 0);
   drv.go();
 }
 
-// Lee comandos "H<n>\n" sin bloquear
+//H<n> por usb
 void leerComandos() {
   while (Serial.available()) {
     char c = Serial.read();
@@ -127,43 +144,77 @@ void leerComandos() {
   }
 }
 
-// ---------------- Setup / Loop ----------------
+//vibraciones que manda el coche, aqui solo se guarda
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+void al_recibir(const esp_now_recv_info_t *info, const uint8_t *datos, int largo) {
+#else
+void al_recibir(const uint8_t *mac, const uint8_t *datos, int largo) {
+#endif
+  if (largo == 1) efectoPendiente = datos[0];
+}
+
+void setupEspNow() {
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  esp_wifi_set_channel(CANAL, WIFI_SECOND_CHAN_NONE);
+
+  if (esp_now_init() != ESP_OK) {
+    Serial.println("# ERROR: no se pudo iniciar ESP-NOW");
+    return;
+  }
+  esp_now_peer_info_t peer = {};
+  memcpy(peer.peer_addr, mac_coche, 6);
+  peer.channel = CANAL;
+  peer.encrypt = false;
+  if (esp_now_add_peer(&peer) != ESP_OK) {
+    Serial.println("# ERROR: no se pudo agregar el coche");
+  }
+  esp_now_register_recv_cb(al_recibir);
+}
+
 void setup() {
   Serial.begin(115200);
   delay(1500);
-  Serial.setTxTimeoutMS(0);   // para que no bloquee si el puerto serie no esta abierto
+  Serial.setTxTimeoutMs(0);
   analogReadResolution(12);
-  analogSetPinAttenuation(PIN_FLEX1, ADC_11db);   // rango ~0-3.3 V
-  analogSetPinAttenuation(PIN_FLEX2, ADC_11db);   // rango ~0-3.3 V
+  analogSetPinAttenuation(PIN_FLEX1, ADC_11db);
+  analogSetPinAttenuation(PIN_FLEX2, ADC_11db);
 
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setClock(400000);
-  Wire.setWireTimeout(10);
-  
+  Wire.setTimeOut(10);
+
   if (!mpuInit()) {
     Serial.println("# ERROR: MPU6050 no responde en 0x68");
   }
 
   drvOk = drv.begin();
   if (drvOk) {
-    drv.selectLibrary(1);                 // libreria ERM
-    drv.setMode(DRV2605_MODE_INTTRIG);    // disparo por software (go())
-    // Si tu actuador es LRA en vez de ERM: drv.useLRA(); y selectLibrary(6);
+    drv.selectLibrary(1);
+    drv.setMode(DRV2605_MODE_INTTRIG);
+    //si es LRA: drv.useLRA(); y selectLibrary(6);
   } else {
     Serial.println("# ERROR: DRV2605 no responde en 0x5A");
   }
+
+  setupEspNow();
 
   Serial.println("# Calibrando giroscopio, no muevas el guante...");
   calibrarGiro();
   inicializarAngulos();
   Serial.println("# Listo");
 
-  hapticEfecto(1);   // click de arranque
+  hapticEfecto(1);
   tPrev = micros();
 }
 
 void loop() {
   leerComandos();
+
+  if (efectoPendiente >= 0) {
+    hapticEfecto(efectoPendiente);
+    efectoPendiente = -1;
+  }
 
   unsigned long ahora = micros();
   if (ahora - tPrev < PERIODO_US) return;
@@ -175,11 +226,10 @@ void loop() {
   gx -= gxBias;
   gy -= gyBias;
 
-  // Angulos del acelerometro
   float rollAcc  = atan2(ay, az) * RAD_TO_DEG;
   float pitchAcc = atan2(-ax, sqrt(ay * ay + az * az)) * RAD_TO_DEG;
 
-  // Filtro complementario
+  //complementario, con lo de +-180 para que no brinque
   if (rollAcc - roll > 180.0) rollAcc -= 360.0;
   if (rollAcc - roll < -180.0) rollAcc += 360.0;
   roll  = ALPHA * (roll  + gx * dt) + (1.0 - ALPHA) * rollAcc;
@@ -190,6 +240,16 @@ void loop() {
   int flex1 = leerFlex(PIN_FLEX1);
   int flex2 = leerFlex(PIN_FLEX2);
 
+  //al coche
+  PaqueteGuante p;
+  p.seq = seq++;
+  p.flex1 = flex1;
+  p.flex2 = flex2;
+  p.roll = roll;
+  p.pitch = pitch;
+  esp_now_send(mac_coche, (uint8_t *)&p, sizeof(p));
+
+  //debug por usb
   Serial.print(flex1);
   Serial.print(',');
   Serial.print(flex2);
