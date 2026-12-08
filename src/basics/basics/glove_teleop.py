@@ -20,13 +20,14 @@ class GloveTeleop(Node):
 
         # --- Movimiento ---
         self.declare_parameter('v_avance', 0.10)
-        self.declare_parameter('kp_ang', 0.03)
+        self.declare_parameter('kp_ang', 0.08)
         self.declare_parameter('w_max', 1.0)
-        self.declare_parameter('kp_giro', 0.03)
+        self.declare_parameter('kp_giro', 0.05)
         self.declare_parameter('w_giro_max', 1.0)
         self.declare_parameter('deadzone', 5.0)
         self.declare_parameter('giro_on', 15.0)
         self.declare_parameter('giro_off', 10.0)
+        self.declare_parameter('separacion', 0.174)
         self.declare_parameter('signo_roll', 1.0)
 
         # --- Seguridad ---
@@ -42,7 +43,8 @@ class GloveTeleop(Node):
 
         nombres = ['umbral_on', 'umbral_off', 'alpha_flex',
                    'v_avance', 'kp_ang', 'w_max', 'kp_giro', 'w_giro_max',
-                   'deadzone', 'giro_on', 'giro_off', 'signo_roll', 'timeout',
+                   'deadzone', 'giro_on', 'giro_off', 'separacion', 'signo_roll',
+                   'timeout',
                    'efecto_armado', 'efecto_paro', 'efecto_giro',
                    'efecto_avanzar', 'efecto_bandera', 'efecto_remoto']
         for nombre in nombres:
@@ -180,9 +182,11 @@ class GloveTeleop(Node):
         # 5. Velocidad según el modo
         cmd = Twist()
         if self.modo == AVANZAR:
+            # limite para que la rueda de adentro nunca vaya en reversa
+            w_lim = min(self.w_max, 2.0 * self.v_avance / self.separacion)
             cmd.linear.x = self.v_avance
             cmd.angular.z = self.signo_roll * self.mapear(
-                error_roll, self.kp_ang, self.w_max, self.deadzone)
+                error_roll, self.kp_ang, w_lim, self.deadzone)
         elif self.modo == GIRO:
             cmd.angular.z = self.signo_roll * self.mapear(
                 error_roll, self.kp_giro, self.w_giro_max, self.giro_off)
@@ -197,9 +201,12 @@ def main(args=None):
     except KeyboardInterrupt:
         pass
     finally:
-        node.detener()
+        try:
+            node.detener()
+        except Exception:
+            pass
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':
