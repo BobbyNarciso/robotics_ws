@@ -24,6 +24,11 @@ class LineDetectorNode(Node):
             self.listener_callbackFunction,
             self.queueSize)
 
+        #debug
+        self.recorte_pub = self.create_publisher(Image, '/debug/recorte', 1)
+        self.mascara_pub = self.create_publisher(Image, '/debug/mascara', 1)
+        self.camara_pub = self.create_publisher(Image, '/debug/camara', 1)
+
         self.ultimo_cx = None  # Variable para almacenar el último valor de cx
         self.area_min = 2000  #Ajusta según el área real de la cinta
         self.margen_abajo = 10  # pixeles de tolerancia en el borde inferior
@@ -303,6 +308,14 @@ class LineDetectorNode(Node):
         # #cv2.imshow('Mascara Roja', morfored)
         # cv2.imshow('Camara', frame)
         # cv2.waitKey(1)
+
+        #solo se mandan si alguien las ve
+        if self.recorte_pub.get_subscription_count() > 0:
+            self.recorte_pub.publish(self.bridgeObject.cv2_to_imgmsg(recorte, encoding='bgr8'))
+        if self.mascara_pub.get_subscription_count() > 0:
+            self.mascara_pub.publish(self.bridgeObject.cv2_to_imgmsg(morfoblue, encoding='mono8'))
+        if self.camara_pub.get_subscription_count() > 0:
+            self.camara_pub.publish(self.bridgeObject.cv2_to_imgmsg(frame, encoding='bgr8'))
 
 
 def main(args=None):
