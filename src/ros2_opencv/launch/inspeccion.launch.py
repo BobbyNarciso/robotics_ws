@@ -34,13 +34,13 @@ def generate_launch_description():
             output='screen'
         ),
 
-        Node(
-            package='ros2_opencv',
-            executable='supervisor_gui',
-            name='supervisor_gui',
-            remappings=[('topic_camera_image', camera_topic)],
-            parameters=[{'use_sim_time': use_sim_time}],
-        ),
+        #Node(
+        #    package='ros2_opencv',
+        #    executable='supervisor_gui',
+        #    name='supervisor_gui',
+        #    remappings=[('topic_camera_image', camera_topic)],
+        #    parameters=[{'use_sim_time': use_sim_time}],
+        #),
 
        #Nodo de supervicion para pruebas antes del GUI
         # Node(
@@ -51,12 +51,12 @@ def generate_launch_description():
         #     output='screen'
         # )
 
-        #Node(
-        #    package='ros2_opencv',
-        #    executable='publisher_node',
-        #    name='publisher_node',
-        #    parameters=[{'use_sim_time': sim_time}],
-        #    output='screen'
-        #)
+        Node(
+            package='ros2_opencv',
+            executable='publisher_node',
+            name='publisher_node',
+            parameters=[{'use_sim_time': sim_time}],
+            output='screen'
+        )
 
     ])
