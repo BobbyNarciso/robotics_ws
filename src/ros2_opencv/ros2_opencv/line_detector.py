@@ -55,7 +55,7 @@ class LineDetectorNode(Node):
         self.umbral_arr = 1000    #Si es menor ya no se tiene una linea al frente
         self.umbral_lado = 5000   #Mayor a esto hay una linea a la izquierda o derecha
         self.umbral_fin_giro = 1600 
-        self.t_avance_rincon = 1.0 #Segundos que avanza antes de girar
+        self.t_avance_rincon = 1.50 #Segundos que avanza antes de girar
         self.v_giro_rincon = 0.3
         self.t_max_giro = 6.0
 
