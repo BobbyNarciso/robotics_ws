@@ -297,12 +297,12 @@ class LineDetectorNode(Node):
         cv2.line(recorte, (w // 2, 0), (w // 2, recorte.shape[0]), (255, 255, 0), 2)
         cv2.line(recorte, (0, inicio_control), (w, inicio_control), (255, 0, 255), 1)   #limite de la zona de control
 
-        #Muestra la imagen recortada y la máscara con la línea detectada
-        cv2.imshow('Recorte', recorte)
-        cv2.imshow('Mascara azul', morfoblue)
-        #cv2.imshow('Mascara Roja', morfored)
-        cv2.imshow('Camara', frame)
-        cv2.waitKey(1)
+        # #Muestra la imagen recortada y la máscara con la línea detectada
+        # cv2.imshow('Recorte', recorte)
+        # cv2.imshow('Mascara azul', morfoblue)
+        # #cv2.imshow('Mascara Roja', morfored)
+        # cv2.imshow('Camara', frame)
+        # cv2.waitKey(1)
 
 
 def main(args=None):
