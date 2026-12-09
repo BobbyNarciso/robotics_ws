@@ -5,18 +5,20 @@ import sys
 from datetime import datetime
 
 import cv2
+import numpy as np
 import rclpy
 from cv_bridge import CvBridge
 from rclpy.node import Node
-from sensor_msgs.msg import Image
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import Image, CompressedImage
 from std_msgs.msg import Bool, Empty, String
 
 from PyQt6.QtCore import QTimer, Qt
-from PyQt6.QtGui import QImage, QPixmap, QColor, QPalette
+from PyQt6.QtGui import QImage, QPixmap, QColor
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QLabel, QPushButton,
                              QWidget, QVBoxLayout, QHBoxLayout, QGroupBox,
                              QFormLayout, QComboBox, QTextEdit, QListWidget, QMessageBox,
-                             QTableWidget, QTableWidgetItem, QHeaderView, QSizePolicy)
+                             QTableWidget, QTableWidgetItem, QHeaderView)
 
 #ID del ArUco -> nombre de la maquina (ajustar si los IDs de la pista son otros)
 MAQUINAS = {1: 'Motor HYK', 2: 'CNC', 3: 'Tanque', 4: 'Codo'}
@@ -37,7 +39,14 @@ class SupervisorGuiNode(Node):
         self.create_subscription(String, '/inspeccion/alerta', self.alerta_callback, 10)
         self.funcion_alerta = None   #La ventana pone aqui que hacer con cada alerta
 
-        self.create_subscription(Image, 'topic_camera_image', self.imagen_callback, 1)
+        #Camara: cruda en simulacion (Gazebo) o comprimida en el robot real (por WiFi desde la Pi)
+        self.declare_parameter('camara_comprimida', False)
+        if self.get_parameter('camara_comprimida').value:
+            self.create_subscription(CompressedImage, '/camera/image_raw/compressed',
+                                     self.imagen_comp_callback, qos_profile_sensor_data)
+            self.get_logger().info('Usando la camara comprimida (/camera/image_raw/compressed)')
+        else:
+            self.create_subscription(Image, 'topic_camera_image', self.imagen_callback, 1)
         self.ultimo_frame = None     #Ultima imagen de la camara
 
     def publicar_bool(self, publisher, valor):
@@ -52,6 +61,9 @@ class SupervisorGuiNode(Node):
     def imagen_callback(self, msg):
         self.ultimo_frame = self.bridgeObject.imgmsg_to_cv2(msg, desired_encoding='bgr8')
 
+    def imagen_comp_callback(self, msg):
+        self.ultimo_frame = cv2.imdecode(np.frombuffer(msg.data, np.uint8), cv2.IMREAD_COLOR)
+
 
 class VentanaSupervisor(QMainWindow):
 
@@ -65,8 +77,8 @@ class VentanaSupervisor(QMainWindow):
         principal = QHBoxLayout(central)
         columna = QVBoxLayout()      #Izquierda: modo, botones y camara
         derecha = QVBoxLayout()      #Derecha: informes
-        principal.addLayout(columna, 3)
-        principal.addLayout(derecha, 2)
+        principal.addLayout(columna)
+        principal.addLayout(derecha)
 
         #Estado
         self.lbl_modo = QLabel('Modo: AUTOMÁTICO')
@@ -91,8 +103,7 @@ class VentanaSupervisor(QMainWindow):
         self.marco_camara = QGroupBox('Cámara')
         layout_camara = QVBoxLayout(self.marco_camara)
         self.lbl_camara = QLabel('Esperando imagen...')
-        self.lbl_camara.setMinimumSize(800, 600)
-        self.lbl_camara.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        self.lbl_camara.setFixedSize(480, 360)
         self.lbl_camara.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.lbl_camara.setStyleSheet('background-color: black; color: white;')
         layout_camara.addWidget(self.lbl_camara)
@@ -183,8 +194,7 @@ class VentanaSupervisor(QMainWindow):
             cv2.line(rgb, (ancho // 2, 0), (ancho // 2, alto), (0, 150, 255), 2)
             cv2.line(rgb, (ancho // 2 - 30, alto // 2), (ancho // 2 + 30, alto // 2), (0, 150, 255), 2)
         imagen = QImage(rgb.data, ancho, alto, 3 * ancho, QImage.Format.Format_RGB888).copy()
-        pixmap = QPixmap.fromImage(imagen).scaled(self.lbl_camara.size(), Qt.AspectRatioMode.KeepAspectRatio,
-                                                  Qt.TransformationMode.SmoothTransformation)
+        pixmap = QPixmap.fromImage(imagen).scaled(self.lbl_camara.size(), Qt.AspectRatioMode.KeepAspectRatio)
         self.lbl_camara.setPixmap(pixmap)
 
     #Informes
@@ -273,7 +283,7 @@ class VentanaSupervisor(QMainWindow):
         self.btn_fin_remoto.setEnabled(modo == 'REMOTO')
         self.btn_continuar.setEnabled(modo in ('DETENIDO', 'REMOTO'))
         if modo == 'REMOTO':
-            self.marco_camara.setTitle('Cámara - CONTROL REMOTO (mantén LB)')
+            self.marco_camara.setTitle('Cámara - CONTROL REMOTO (guante)')
             self.marco_camara.setStyleSheet('QGroupBox { border: 3px solid #1565c0; font-weight: bold; color: #1565c0; margin-top: 10px; }')
         else:
             self.marco_camara.setTitle('Cámara')
@@ -281,7 +291,7 @@ class VentanaSupervisor(QMainWindow):
 
     def manejar_alerta(self, texto):
         self.lbl_alerta.setText(texto)
-        self.lbl_alerta.setStyleSheet('background-color: #fff59d; color: black; font-size: 14px; padding: 6px;')
+        self.lbl_alerta.setStyleSheet('background-color: #fff59d; font-size: 14px; padding: 6px;')
         #Abre el informe de la maquina de la alerta
         m = re.search(r'#(\d+)', texto)
         if m and m.group(1) in self.informes:
@@ -330,21 +340,6 @@ class VentanaSupervisor(QMainWindow):
 def main(args=None):
     rclpy.init(args=args)
     app = QApplication(sys.argv)
-
-    #Tema oscuro
-    app.setStyle('Fusion')
-    paleta = QPalette()
-    paleta.setColor(QPalette.ColorRole.Window, QColor('#1e1e1e'))          #Fondo de la ventana
-    paleta.setColor(QPalette.ColorRole.WindowText, QColor('white'))        #Texto de etiquetas
-    paleta.setColor(QPalette.ColorRole.Base, QColor('#2b2b2b'))            #Fondo de campos, listas y tabla
-    paleta.setColor(QPalette.ColorRole.AlternateBase, QColor('#333333'))
-    paleta.setColor(QPalette.ColorRole.Text, QColor('white'))              #Texto dentro de campos
-    paleta.setColor(QPalette.ColorRole.Button, QColor('#3a3a3a'))          #Botones
-    paleta.setColor(QPalette.ColorRole.ButtonText, QColor('white'))
-    paleta.setColor(QPalette.ColorRole.Highlight, QColor('#1565c0'))       #Seleccion
-    paleta.setColor(QPalette.ColorRole.HighlightedText, QColor('white'))
-    app.setPalette(paleta)
-
     nodo = SupervisorGuiNode()
     ventana = VentanaSupervisor(nodo)
     ventana.show()
