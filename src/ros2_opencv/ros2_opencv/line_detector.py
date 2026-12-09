@@ -56,7 +56,7 @@ class LineDetectorNode(Node):
         self.umbral_lado = 5000   #Mayor a esto hay una linea a la izquierda o derecha
         self.umbral_fin_giro = 1600 
         self.t_avance_rincon = 1.50 #Segundos que avanza antes de girar
-        self.v_giro_rincon = 0.15
+        self.v_giro_rincon = 0.2
         self.t_max_giro = 6.0
 
         #ArUco de las banderas
@@ -76,9 +76,9 @@ class LineDetectorNode(Node):
 
         #Control
         self.cmd_publisher = self.create_publisher(Twist, '/cmd_vel_auto',10)
-        self.v_linea = 0.04  #Comienzo m/s
-        self.kp = 0.6 #Ganancia proporcional rad/s, orilla de control, ajusta según la respuesta del robot
-        self.max_giro = 3.0 #rad/s velocidad angular
+        self.v_linea = 0.05  #Comienzo m/s
+        self.kp = 0.4 #Ganancia proporcional rad/s, orilla de control, ajusta según la respuesta del robot
+        self.max_giro = 0.5 #rad/s velocidad angular
         self.fraccion_control = 0.6 #Desde que fraccion del recorte hacia abajo se calcula el centro de la linea
 
     def continuar_callback(self, msg):
