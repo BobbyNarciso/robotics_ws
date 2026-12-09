@@ -19,7 +19,7 @@ class RobotBridge(Node):
         self.declare_parameter('timeout_enlace', 1.0)
         self.declare_parameter('separacion', 0.174)
         self.declare_parameter('v_max_rueda', 1.0)
-        self.declare_parameter('pwm_min', 50)
+        self.declare_parameter('pwm_min', 36)
         self.declare_parameter('timeout_cmd', 0.5)
 
         port = self.get_parameter('port').value
